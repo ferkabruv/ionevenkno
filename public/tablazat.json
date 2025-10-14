@@ -1,0 +1,27 @@
+[
+  {
+    "tipus": "Modern családi ház",
+    "szobaszam": 5,
+    "ar_millio_ft": 65
+  },
+  {
+    "tipus": "Rusztikus parasztház",
+    "szobaszam": 4,
+    "ar_millio_ft": 42
+  },
+  {
+    "tipus": "Vidéki villa",
+    "szobaszam": 6,
+    "ar_millio_ft": 120
+  },
+  {
+    "tipus": "Tengerparti nyaraló",
+    "szobaszam": 3,
+    "ar_millio_ft": 85
+  },
+  {
+    "tipus": "Lakópark lakás",
+    "szobaszam": 2,
+    "ar_millio_ft": 30
+  }
+]

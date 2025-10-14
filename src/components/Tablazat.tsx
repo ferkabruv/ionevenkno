@@ -1,18 +1,51 @@
-interface Tulajdonsag{
-    tipus: string,
-    szobaszam: number,
-    ar_millio_ft: number
+import { useState } from "react";
+import { useEffect } from "react";
 
+interface Tablazat {
+    tipus: string;
+    szobaszam: number;
+    ar_millio_ft: number;
 }
 
-interface tablazatJSONProps {
-    data: Tulajdonsag[];
-}
 
-const tablazatJSONData = (props: tablazatJSONProps) => {
+export function Tablazat() {
+    const [tablazat, setTablazat] = useState<Tablazat[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        async function loader() {
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            try {
+                const response = await fetch("tablazat.json");
+                if (!response.ok) {
+                    throw new Error("Hiba a táblázat betöltésekor");
+                }
+                const data = await response.json();
+                setTablazat(data);
+                setLoading(false);
+            } catch (err: any) {
+                setError(err.message || "Hiba történt a betöltés során.");
+                setLoading(false);
+            }
+        }
+        loader();
+    }, []);
+
     return (
-        <div className="col-md-12">
+        <section className="col-md-12">
             <h2>Táblázat</h2>
+            {loading && (
+                <div className="loader-container">
+                    <div className="loader"></div>
+                    <p className="loading-text">Betöltés...</p>
+                </div>
+            )}
+            {error && (
+                <div>
+                    {error}
+                </div>
+            )}
             <table className="table table-striped table-bordered">
                 <thead className="table-dark">
                     <tr>
@@ -22,16 +55,15 @@ const tablazatJSONData = (props: tablazatJSONProps) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {props.data.map((item, index) => (
-                        <tr key={index}>
-                            <td>{item.tipus}</td>
-                            <td>{item.szobaszam}</td>
-                            <td>{item.ar_millio_ft}</td>
+                    {tablazat.map((tablazat, id) => (
+                        <tr key={id}>
+                            <td>{tablazat.tipus}</td>
+                            <td>{tablazat.szobaszam}</td>
+                            <td>{tablazat.ar_millio_ft}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
-        </div>
-    )
+        </section>
+    );
 }
-export default tablazatJSONData
